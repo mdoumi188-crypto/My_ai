@@ -1,8 +1,24 @@
-# 🤖 Meta AI Pro
+<div align="center">
+  <img src="https://icons8.com" alt="Meta AI Pro Logo" width="85" />
+  <h1>🤖 Meta AI Pro</h1>
+  <p><strong>مساعد ذكاء اصطناعي متكامل وسريع متصل ببحث Google الحي</strong></p>
+  
+  <p>
+    <a href="https://vercel.app">
+      <img src="https://shields.io🚀_جرب_التطبيق_مباشرة-Live_Demo-8a2be2?style=for-the-badge" alt="Live Demo" />
+    </a>
+  </p>
+</div>
 
-مساعد ذكاء اصطناعي متكامل وسريع، مصمم بواجهة عصرية مستوحاة من **Meta AI** ومتصل بمحرك **Google Gemini** مع ميزة البحث الحي في الأنترنت.
+---
 
-🔗 **رابط التجربة المباشرة:** [اضغط هنا لتجربة الموقع](https://vercel.app)
+## 📸 معاينة التطبيق (App Preview)
+
+<div align="center">
+  <a href="https://vercel.app">
+    <img src="https://wp.com" alt="Meta AI Pro Screenshot" width="100%" style="border-radius: 12px;" />
+  </a>
+</div>
 
 ---
 
@@ -19,19 +35,18 @@
 
 ## 🛠️ التقنيات المستعملة
 
-* **الواجهة الأمامية (Frontend):** HTML5, CSS3, JavaScript (Vanilla)
-* **الواجهة الخلفية (Backend):** Node.js Serverless Functions (Vercel)
-* **الذكاء الاصطناعي:** Google Gemini 2.5 Flash API + Google Search Tool
-* **الاستضافة (Hosting):** Vercel
+* **الواجهة الأمامية:** HTML5, CSS3, JavaScript
+* **السيرفر (Backend):** Node.js Serverless Functions (Vercel)
+* **الذكاء الاصطناعي:** Google Gemini 2.5 Flash API + Google Search
+* **الاستضافة:** Vercel
 
 ---
 
 ## 🚀 طريقة التشغيل والاستضافة
 
-1. قم بعمل **Fork** أو نسخ لهذا المستودع (Repository).
+1. قم بعمل **Fork** أو نسخ لهذا المستودع.
 2. احصل على مفتاح مجاني من **Google AI Studio**.
 3. اربط المشروع بمنصة **Vercel**.
 4. أضف متغير البيئة التالي في إعدادات Vercel:
    * `GEMINI_API_KEY` = مفتاح الـ API الخاص بك.
 5. قم بعمل **Deploy** واستمتع بالمشروع!
- 
