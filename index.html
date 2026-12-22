@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Meta AI Pro</title>
+    <script src="https://jsdelivr.net"></script>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root {
+            --bg-main: #0a0d14;
+            --bg-card: #141923;
+            --bg-input: #1c2230;
+            --meta-grad: linear-gradient(135deg, #0064e0 0%, #8a2be2 50%, #ff007f 100%);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #262e3d;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+            overflow: hidden;
+        }
+        header {
+            padding: 12px 18px;
+            background: rgba(20, 25, 35, 0.9);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .meta-ring {
+            width: 28px; height: 28px; border-radius: 50%;
+            background: var(--meta-grad); position: relative;
+            animation: spinGlow 4s linear infinite;
+        }
+        .meta-ring::after {
+            content: ''; position: absolute; inset: 4px;
+            background: var(--bg-main); border-radius: 50%;
+        }
+        @keyframes spinGlow { 100% { transform: rotate(360deg); } }
+        .brand h1 {
+            font-size: 1.2rem;
+            background: var(--meta-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .new-btn {
+            background: var(--bg-input); border: 1px solid var(--border-color);
+            color: var(--text-main); padding: 6px 12px; border-radius: 15px; cursor: pointer;
+        }
+        #chat-container {
+            flex: 1; overflow-y: auto; padding: 16px;
+            display: flex; flex-direction: column; gap: 15px;
+            max-width: 850px; width: 100%; margin: 0 auto;
+        }
+        .welcome { text-align: center; margin: auto 0; }
+        .big-ring {
+            width: 65px; height: 65px; margin: 0 auto 15px; border-radius: 50%;
+            background: var(--meta-grad); position: relative;
+        }
+        .big-ring::after {
+            content: ''; position: absolute; inset: 8px;
+            background: var(--bg-main); border-radius: 50%;
+        }
+        .suggestions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+        .chip {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            color: var(--text-main); padding: 8px 14px; border-radius: 20px; font-size: 0.85rem; cursor: pointer;
+        }
+        .message {
+            max-width: 88%; padding: 12px 16px; border-radius: 18px;
+            line-height: 1.6; font-size: 0.95rem; word-wrap: break-word;
+        }
+        .user-msg { background: var(--meta-grad); align-self: flex-start; border-bottom-right-radius: 4px; }
+        .user-msg img { max-width: 200px; border-radius: 10px; display: block; margin-bottom: 8px; }
+        .bot-msg { background: var(--bg-card); align-self: flex-end; border-bottom-left-radius: 4px; border: 1px solid var(--border-color); }
+        .bot-msg img.gen-img { width: 100%; max-width: 340px; border-radius: 12px; margin-top: 8px; display: block; }
+        .bot-msg pre { background: #0d1117; padding: 10px; border-radius: 8px; overflow-x: auto; direction: ltr; text-align: left; }
+        .msg-actions { display: flex; gap: 12px; margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.08); }
+        .msg-actions button { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.8rem; }
+        #preview-box { display: none; padding: 8px 16px; background: var(--bg-card); align-items: center; gap: 10px; }
+        #preview-box img { height: 48px; border-radius: 8px; }
+        .input-wrapper { padding: 10px 14px; background: var(--bg-main); border-top: 1px solid var(--border-color); }
+        .input-bar {
+            max-width: 850px; margin: 0 auto; background: var(--bg-input);
+            border: 1px solid var(--border-color); border-radius: 26px;
+            display: flex; align-items: center; padding: 4px 8px; gap: 5px;
+        }
+        .icon-btn {
+            background: none; border: none; color: var(--text-muted);
+            width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.05rem;
+        }
+        .recording { color: #ff007f !important; }
+        #user-input { flex: 1; background: transparent; border: none; color: white; font-size: 0.95rem; padding: 8px 4px; outline: none; }
+        #send-btn {
+            background: var(--meta-grad); color: white; border: none;
+            width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+        }
+        .typing { font-size: 0.85rem; color: #a78bfa; align-self: flex-end; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <div class="meta-ring"></div>
+            <h1>Meta AI Pro</h1>
+        </div>
+        <button class="new-btn" onclick="location.reload()"><i class="fas fa-plus"></i> جديد</button>
+    </header>
+
+    <div id="chat-container">
+        <div class="welcome" id="welcome">
+            <div class="big-ring"></div>
+            <h2>كيفاش نقدر نعاونك اليوم؟</h2>
+            <div class="suggestions">
+                <div class="chip" onclick="quickPrompt('شنو هي آخر الأخبار اليوم؟')">🌍 أخبار اليوم</div>
+                <div class="chip" onclick="quickPrompt('ارسم صورة لمدينة مستقبلية ليلاً')">🎨 تخيل صورة</div>
+                <div class="chip" onclick="quickPrompt('عطيني خطة لتعلم البرمجة')">💻 تعلم البرمجة</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="preview-box">
+        <img id="preview-img" src="">
+        <span style="font-size:0.85rem;">صورة جاهزة</span>
+        <button onclick="removeImage()" style="background:none;border:none;color:#ff4d4d;margin-right:auto;">حذف</button>
+    </div>
+
+    <div class="input-wrapper">
+        <div class="input-bar">
+            <input type="file" id="img-input" accept="image/*" style="display:none" onchange="handleImg(event)">
+            <button class="icon-btn" onclick="document.getElementById('img-input').click()" title="رفع صورة"><i class="fas fa-image"></i></button>
+            <button class="icon-btn" onclick="triggerImagine()" title="توليد صورة"><i class="fas fa-wand-magic-sparkles"></i></button>
+            <input type="text" id="user-input" placeholder="سولني أو اكتب 'ارسم'..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button class="icon-btn" id="mic-btn" onclick="toggleVoice()" title="صوت"><i class="fas fa-microphone"></i></button>
+            <button id="send-btn" onclick="sendMessage()"><i class="fas fa-arrow-up"></i></button>
+        </div>
+    </div>
+
+    <script>
+        const chatContainer = document.getElementById('chat-container');
+        const userInput = document.getElementById('user-input');
+        let chatHistory = [];
+        let imgBase64 = null;
+        let imgMime = null;
+
+        function quickPrompt(t) { userInput.value = t; sendMessage(); }
+        function triggerImagine() { userInput.value = "ارسم صورة: "; userInput.focus(); }
+
+        function handleImg(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                imgBase64 = ev.target.result.split(',')[1];
+                imgMime = file.type;
+                document.getElementById('preview-img').src = ev.target.result;
+                document.getElementById('preview-box').style.display = 'flex';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeImage() {
+            imgBase64 = null; imgMime = null;
+            document.getElementById('preview-box').style.display = 'none';
+            document.getElementById('img-input').value = '';
+        }
+
+        function toggleVoice() {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) return alert("المتصفح لا يدعم الصوت");
+            const rec = new SR();
+            rec.lang = 'ar-MA';
+            const btn = document.getElementById('mic-btn');
+            rec.onstart = () => btn.classList.add('recording');
+            rec.onend = () => btn.classList.remove('recording');
+            rec.onresult = (e) => { userInput.value = e.results[0][0].transcript; sendMessage(); };
+            rec.start();
+        }
+
+        function speakText(t) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(t);
+            u.lang = 'ar-SA';
+            window.speechSynthesis.speak(u);
+        }
+
+        async function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text && !imgBase64) return;
+            const w = document.getElementById('welcome');
+            if (w) w.remove();
+
+            const uDiv = document.createElement('div');
+            uDiv.className = 'message user-msg';
+            if (imgBase64) {
+                const im = document.createElement('img');
+                im.src = `data:${imgMime};base64,${imgBase64}`;
+                uDiv.appendChild(im);
+            }
+            if (text) {
+                const p = document.createElement('div');
+                p.innerText = text;
+                uDiv.appendChild(p);
+            }
+            chatContainer.appendChild(uDiv);
+
+            const curImg = imgBase64, curMime = imgMime;
+            userInput.value = '';
+            removeImage();
+
+            const typ = document.createElement('div');
+            typ.className = 'typing';
+            typ.innerText = 'جاري البحث والتفكير...';
+            chatContainer.appendChild(typ);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            const isGen = /^(ارسم|تخيل|صمم|صورة|imagine|draw)/i.test(text) && !curImg;
+
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: text, history: chatHistory, image: curImg, mimeType: curMime, isImageGen: isGen })
+                });
+                const data = await res.json();
+                chatContainer.removeChild(typ);
+
+                const bDiv = document.createElement('div');
+                bDiv.className = 'message bot-msg';
+                chatContainer.appendChild(bDiv);
+
+                if (data.generatedImage) {
+                    bDiv.innerHTML = `<p>تفضل الصورة:</p><img class="gen-img" src="${data.generatedImage}">`;
+                } else if (data.reply) {
+                    bDiv.innerHTML = marked.parse(data.reply);
+                    const act = document.createElement('div');
+                    act.className = 'msg-actions';
+                    const cBtn = document.createElement('button');
+                    cBtn.innerText = 'نسخ';
+                    cBtn.onclick = () => { navigator.clipboard.writeText(data.reply); cBtn.innerText = 'تم النسخ'; };
+                    const sBtn = document.createElement('button');
+                    sBtn.innerText = 'استماع';
+                    sBtn.onclick = () => speakText(data.reply);
+                    act.append(cBtn, sBtn);
+                    bDiv.appendChild(act);
+
+                    chatHistory.push({ role: "user", parts: [{ text: text || "صورة" }] });
+                    chatHistory.push({ role: "model", parts: [{ text: data.reply }] });
+                } else {
+                    bDiv.innerText = data.error || "وقع خطأ، عاود جرب.";
+                }
+            } catch (e) {
+                chatContainer.removeChild(typ);
+                const eDiv = document.createElement('div');
+                eDiv.className = 'message bot-msg';
+                eDiv.innerText = "خطأ فالاتصال بالسيرفر.";
+                chatContainer.appendChild(eDiv);
+            }
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+    </script>
+</body>
+</html>
