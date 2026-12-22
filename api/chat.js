@@ -9,7 +9,8 @@ export default async function handler(req, res) {
     try {
         if (isImageGen) {
             const clean = prompt.replace(/^(ارسم|تخيل|صمم|صورة|imagine|draw)[:\s]*/i, '').trim() || prompt;
-            const url = `https://pollinations.ai{encodeURIComponent(clean)}?width=1024&height=1024&nologo=true`;
+            const host = "image.pollinations.ai";
+            const url = `https://${host}/prompt/${encodeURIComponent(clean)}?width=1024&height=1024&nologo=true`;
             return res.status(200).json({ generatedImage: url });
         }
 
@@ -22,7 +23,11 @@ export default async function handler(req, res) {
         parts.push({ text: prompt || "اشرح هذه الصورة بالتفصيل." });
         contents.push({ role: "user", parts: parts });
 
-        const response = await fetch(`https://googleapis.com{API_KEY}`, {
+        const base = "https://googleapis.com";
+        const path = "/v1beta/models/gemini-2.5-flash:generateContent";
+        const fullUrl = `https://${base}${path}?key=${API_KEY}`;
+
+        const response = await fetch(fullUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
